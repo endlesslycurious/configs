@@ -19,14 +19,21 @@ bash = "shims"
 
 # System packages (installed via apt-get; sudo required)
 [bootstrap.packages]
+"apt:build-essential"   = "latest"  # C toolchain (mise builds PostgreSQL from source)
 "apt:ca-certificates"   = "latest"  # TLS root certificates for HTTPS
 "apt:curl"              = "latest"  # Internet file retriever (also bootstraps mise)
 "apt:git"               = "latest"  # Git source control
 "apt:gnupg"             = "latest"  # GnuPG, for apt repository key verification
+"apt:libicu-dev"        = "latest"  # ICU collation, for the PostgreSQL build
+"apt:libreadline-dev"   = "latest"  # Line editing in psql
+"apt:libssl-dev"        = "latest"  # TLS, for the PostgreSQL build
+"apt:pkg-config"        = "latest"  # Library detection during the PostgreSQL build
 "apt:python-is-python3" = "latest"  # Provides /usr/bin/python pointing at python3
 "apt:python3-venv"      = "latest"  # Python venvs (Mason pip-based tools)
 "apt:unzip"             = "latest"  # Zip archive extraction
+"apt:uuid-dev"          = "latest"  # e2fs UUID support, for the PostgreSQL build
 "apt:wget"              = "latest"  # Internet file retriever
+"apt:zlib1g-dev"        = "latest"  # Compression, for the PostgreSQL build
 
 # User-level CLI tools (prebuilt binaries via mise)
 [tools]
@@ -51,6 +58,7 @@ kubectl    = "1.34"    # Kubernetes CLI; keep within one minor of the cluster
 lazygit    = "latest"  # Git TUI
 neovim     = "latest"  # Modern VIM
 oh-my-posh = "latest"  # Prompt theme engine
+postgres   = "19"      # PostgreSQL tools (psql); pinned to the major in use
 ripgrep    = "latest"  # Faster grep
 shellcheck = "latest"  # Shell script static analysis
 tealdeer   = "latest"  # Better man pages (tldr)
@@ -60,3 +68,4 @@ yq         = "latest"  # YAML/JSON processor
 
 # Not in the mise registry - backend specified explicitly
 "github:agavra/tuicr" = "latest"          # Code review TUI with vim keybindings
+"pypi:dsql-lint"      = "latest"          # Aurora DSQL compatibility linter and fixer (installed by uv)
