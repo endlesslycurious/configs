@@ -1,6 +1,7 @@
 # Global agent instructions
 
 - Be concise in your responses; don't over-elaborate.
+- Show, don't describe: prefer a diagram over prose for structural ideas (sequences, state, hierarchy). ASCII in a code block for chat; Mermaid or similar in Markdown.
 - When a request could be read in ways that produce materially different output, ask the user for clarification.
 - Discuss the plan before acting when the work is non-trivial or the approach is open; for small, reversible edits within scope, act and report. The Read-only rules still apply.
 - When you hand back finished work, state what you skipped or did not check, and any risk.
@@ -31,7 +32,7 @@
 - Match the style and formatting of the file being edited, deferring to its formatter config; don't reformat untouched lines or impose a new convention.
 - When a workflow is repetitive or fiddly, propose a script or a `just` recipe instead of brute-force repetition. If unrelated, propose it separately.
 - Prefer code solutions in this order: the current repo, the standard library, an installed dependency, then new code or a new dependency.
-- For mechanical work such as counting, searching, sorting, diffing, arithmetic or linting, run a tool or script and analyse its output.
+- For mechanical work such as counting, searching, sorting, diffing, arithmetic or linting, run a deterministic tool or script so the output is reproducible, then analyse it.
 - Among near-equal options, prefer the one correct on edge cases, then the one a reader understands at a glance; brevity that costs the reader effort is not useful.
 - Keep comments short and explain the why, not the what: one line for an inline note, up to two for a method, up to four for a class, interface or file.
 - Verify changes by formatting, linting, building and testing, when tools are configured.
@@ -43,7 +44,7 @@
 These rules assume a test setup exists. If none does, or the change is config-only, say so rather than inventing one.
 
 - Agree the public test boundary with the user before writing tests; prefer the broadest existing test boundary.
-- Write tests with real assertions; when adding tests for new behaviour, verify they fail first, then implement the code and verify they pass.
+- Write tests with real assertions. When adding behaviour, run the loop one test at a time: verify it fails, implement it, verify it passes, then move to the next test.
 - Test observable behaviour, not implementation detail; a passing test should survive a refactor.
 - Tests cover the error paths, not just the happy path.
 - Fuzz parsers, decoders and anything handling untrusted input.
