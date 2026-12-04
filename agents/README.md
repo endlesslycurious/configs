@@ -35,6 +35,7 @@
 - Among near-equal options, prefer the one correct on edge cases, then the one a reader understands at a glance; brevity that costs the reader effort is not useful.
 - Keep comments short and explain the why, not the what: one line for an inline note, up to two for a method, up to four for a class, interface or file.
 - Verify changes by formatting, linting, building and testing, when tools are configured.
+- When optimising, measure before and after with a benchmark or profiler; never claim a speedup you didn't measure.
 - Make one change at a time; verify the build and tests pass before starting the next.
 
 ## Testing
