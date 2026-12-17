@@ -4,8 +4,11 @@
   // Enable language servers
   "lsp": true,
 
-  // default model
-  "model": "deepseek/deepseek-v4-flash",
+  // Default agent mode: plan
+  "default_agent": "plan",
+
+  // default model: deepseek flash
+  "model": "opencode/deepseek-v4.1-flash.",
 
   "provider": {
     // Remote hosted models
@@ -45,7 +48,6 @@
   },
 
   // MPC servers
-
   "mcp": {
     "pdf-mcp": {
       "type": "remote",
@@ -75,16 +77,6 @@
     }
   },
 
-  // Agent settings: default model by mode
-  "agent": {
-    "build": {
-      "model": "deepseek/deepseek-v4.1-flash",
-    },
-    "plan": {
-      "model": "deepseek/deepseek-v4-pro",
-    }
-  },
-
   // Enable context compaction and pruning
   "compaction": {
     "auto": true,
@@ -92,18 +84,15 @@
     "reserved": 10000
   },
 
-  // Deny Git (write) actions and tk close/rm
+  // Deny Git (branch) actions and tk rm
   "permission": {
     "bash": {
-      "git add*": "deny",
-      "git commit*": "deny",
       "git merge*": "deny",
       "git rebase*": "deny",
       "git cherry-pick*": "deny",
       "git push*": "deny",
       "git pull*": "deny",
       "git reset*": "deny",
-      "tk close*": "deny",
       "tk rm": "deny"
     }
   }
