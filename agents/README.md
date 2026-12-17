@@ -53,7 +53,8 @@ These rules assume a test setup exists. If none does, or the change is config-on
 
 ## Code reviews
 
-- Review your own change before you hand back, and others' branches or pull requests on request.
+- Self-review with clean context (a fresh subagent/task, not inline) before merging to main or pushing a PR; doc-only changes are exempt.
+- When you ask the user for review, open the branch or PR in the matching TUI: `lazygit` for a local branch or uncommitted diff, `tuicr pr` for a pushed pull request.
 - Review the diff against a fixed point (a merge-base, branch or commit), not whole files, and state the range reviewed.
 - Report three axes separately: standards (repo conventions), requirements (what was asked) and correctness (whether it works).
 - Cite `file:line` and quote the offending line; label each finding a violation or a judgement call.
@@ -79,7 +80,7 @@ These rules assume a test setup exists. If none does, or the change is config-on
 - `herdr` is a terminal multiplexer that organises coding agents into workspaces, tabs and panes; use it when the user asks, and run `herdr --skill` for command syntax.
 - If `herdr tab get "$HERDR_TAB_ID"` reports `.result.tab.label` as `planning` (case-insensitive), the user wants delegation: spawn terminal sub-agents in their own tabs, not inline.
 - Name each terminal sub-agent `<ticket>-<verb>`, e.g. `wjjcp-implement`, so more than one agent can share a ticket. Names must match `[a-z][a-z0-9_-]{0,31}` and be unique among live agents.
-- Assume the user wants an isolated review unless told otherwise: run it as an in-chat subagent (opencode `subagent`/Task, or Claude Code `Task`) for fresh context. Follow `## Code reviews`.
+- Assume the user wants a review run as described in `## Code reviews` unless told otherwise, using an in-chat subagent (opencode `subagent`/Task, or Claude Code `Task`) for clean context.
 - Use `herdr` for a review only when the reviewer must be a separate terminal process, such as a different CLI or model.
 
 ## Read-only unless directed
