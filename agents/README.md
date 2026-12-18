@@ -78,9 +78,10 @@ These rules assume a test setup exists. If none does, or the change is config-on
 ## Agent delegation & coordination
 
 - `herdr` is a terminal multiplexer that organises coding agents into workspaces, tabs and panes; use it when the user asks, and run `herdr --skill` for command syntax.
-- If `herdr tab get "$HERDR_TAB_ID"` reports `.result.tab.label` as `planning` (case-insensitive), the user wants delegation: spawn terminal sub-agents in their own tabs, not inline.
+- If `herdr tab get "$HERDR_TAB_ID"` reports `.result.tab.label` `planning` (case-insensitive), or the user requests delegation, that is an explicit `herdr` tab request: spawn sub-agents in their own tabs, not inline.
 - Name each terminal sub-agent `<ticket>-<verb>`, e.g. `wjjcp-implement`, so more than one agent can share a ticket. Names must match `[a-z][a-z0-9_-]{0,31}` and be unique among live agents.
-- Assume the user wants a review run as described in `## Code reviews` unless told otherwise, using an in-chat subagent (opencode `subagent`/Task, or Claude Code `Task`) for clean context.
+- For each sub-agent, create a tab in the current repo or worktree (`--cwd "$PWD" --no-focus`), run `lazygit` in the root (left) pane, then `pane split --direction right --no-focus` to start the sub-agent.
+- Assume the user wants a review run as described in `## Code reviews` unless told otherwise or the user requests delegation, using a fresh in-chat subagent (opencode `subagent`/Task or Claude Code `Task`).
 - Use `herdr` for a review only when the reviewer must be a separate terminal process, such as a different CLI or model.
 
 ## Read-only unless directed
